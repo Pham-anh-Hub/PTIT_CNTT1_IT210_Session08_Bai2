@@ -1,0 +1,12 @@
+I. Phân tích: Tại sao code đã có kiểm tra bindingResult.hasErrors() và return "employee-form"
+        nhưng hệ thống vẫn quăng lỗi 400 Bad Request và hiển thị trang trắng?
+
+    - Vấn đề 1: phương thức saveEmployee đang được khai báo với thứ tự các tham số:
+                @Valid @ModelAttribute("employee") EmployeeDTO employee,
+                 Model model,
+                 BindingResult bindingResult
+         --> BindingResult phải được khai báo ngay say @Valid @ModelAttribute...
+         // nhưng tham số model được khai báo ở giữa @Valid và BindingResult
+         ==> do đó, dù được khai báo và kiểm tra bindingResult.hasError() cùng return "employee-fornm"
+     - Vấn đề 2: COntroller chưa được khai báo requestMapping gốc
+        --> do vậy đó có thể là lý do khiến lỗi hiển thị trang trắng hoặc lỗi 400
