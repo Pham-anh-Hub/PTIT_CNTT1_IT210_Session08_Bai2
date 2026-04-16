@@ -41,7 +41,6 @@ public class EmployeeController {
             model.addAttribute("employeeDTO", employeeDTO);
             return "employee-form";
         }
-
         Employee employeeCheck  = employeeList.stream().max(Comparator.comparingLong(Employee::geteId)).orElse(null);
         Long newEmId = employeeCheck == null ? 1 :employeeCheck.geteId();
 
@@ -54,7 +53,9 @@ public class EmployeeController {
         );
 
         System.out.println(newEmployee);
-        return "redirect:/";
+        employeeList.add(newEmployee);
+
+        return "redirect:/"; // cần tạo thêm trang success để hiển thị
 
 
     }

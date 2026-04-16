@@ -1,10 +1,25 @@
 package org.example.ptit_cntt1_it210_session08_bai2.dto;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 public class EmployeeDTO {
 
+    @NotNull(message = "Name can't be null")
+    @NotBlank(message = "Department can't be null")
     private String eName;
+
+    @NotNull(message = "Age can't be null")
+    @Min(value = 18, message = "Age is not valid")
     private int age;
+
+    @NotNull(message = "Department can't be null")
+    @NotBlank(message = "Department can't be null")
     private String department;
+
+    @NotNull(message = "Salary can't be null")
+    @Min(value = 0, message = "Salary is not Valid")
     private Double salary;
 
     public EmployeeDTO() {

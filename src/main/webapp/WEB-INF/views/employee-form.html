@@ -10,25 +10,38 @@
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
           integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
 </head>
+
+<style>
+    .error{
+        color: red;
+        font-size: 13px;
+    }
+</style>
 <body>
     <h3 class="text-center">Thêm mới nhân viên</h3>
     <form th:action="@{/hr/add-employee}" th:object="${employeeDTO}" method="post">
         <div class="form-group">
             <label >Tên nhân viên</label>
             <input type="text" th:field="*{eName}">
+            <p class="error"  th:if="${#fields.hasErrors()}" th:errors="*{eName}"></p>
         </div>
         <div class="form-group">
             <label >Tuổi</label>
             <input type="text" th:field="*{age}">
+            <p class="error" th:if="${#fields.hasErrors()}" th:errors="*{age}"></p>
         </div>
         <div class="form-group">
             <label >Phòng ban</label>
             <input type="text" th:field="*{department}">
+            <p class="error" th:if="${#fields.hasErrors()}" th:errors="*{department}"></p>
         </div>
         <div class="form-group">
-            <label ></label>
+            <label>Lương</label>
             <input type="text" th:field="*{salary}">
+            <p class="error" th:if="${#fields.hasErrors()}" th:errors="*{salary}"></p>
         </div>
+
+        <button type="submit">Thêm</button>
     </form>
 <!-- Optional JavaScript -->
 <!-- jQuery first, then Popper.js, then Bootstrap JS -->
